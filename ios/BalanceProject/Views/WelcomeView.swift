@@ -18,7 +18,7 @@ struct OnboardingView: View {
                 startPoint: .leading,
                 endPoint: .trailing
             ).mask(
-                Text("Welcome to TrueBalance")
+                Text("Welcome to The Balance App")
                     .font(.system(size: 36, weight: .bold))
             ).frame(maxHeight: 200)
             
