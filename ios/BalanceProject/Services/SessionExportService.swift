@@ -61,13 +61,13 @@ class SessionExportService {
             return nil
         }
         
-        var csv = csvHeader() + "\n"
+        var csv = MotionCSV.header + "\n"
         for datapoint in session.airpodsDatapoints {
-            csv.append(csvRow(from: datapoint))
+            csv.append(MotionCSV.row(datapoint))
             csv.append("\n")
         }
         for datapoint in session.phoneDatapoints {
-            csv.append(csvRow(from: datapoint))
+            csv.append(MotionCSV.row(datapoint))
             csv.append("\n")
         }
 
@@ -113,56 +113,6 @@ class SessionExportService {
         }
         newName = newName.trimmingCharacters(in: CharacterSet(charactersIn: "-"))
         return newName.isEmpty ? "motion-session" : newName
-    }
-    
-    private func csvHeader() -> String {
-        [
-            "source",
-            "timestamp",
-            "timestampEpoch",
-            "deltaTime",
-            "hz",
-            "angle_pitch",
-            "angle_roll",
-            "angle_yaw",
-            "rotation_rate_x",
-            "rotation_rate_y",
-            "rotation_rate_z",
-            "accel_x",
-            "accel_y",
-            "accel_z"
-        ].joined(separator: ",")
-    }
-
-    private func csvRow(from datapoint: MotionDatapoint) -> String {
-        let isoTimestamp = datapoint.timing.timestamp.formatted(.iso8601
-            .year()
-            .month()
-            .day()
-            .timeZone(separator: .omitted)
-            .time(includingFractionalSeconds: true)
-            .timeSeparator(.colon)
-        )
-        let toString = FloatingPointFormatStyle<Double>
-            .number
-            .precision(.fractionLength(6))
-        
-        return [
-            datapoint.source.rawValue,
-            isoTimestamp,
-            String(datapoint.timing.timestampEpoch),
-            datapoint.timing.deltaTime.formatted(toString),
-            datapoint.timing.sampleRateHz.formatted(toString),
-            datapoint.anglePitch.formatted(toString),
-            datapoint.angleRoll.formatted(toString),
-            datapoint.angleYaw.formatted(toString),
-            datapoint.rotationRateX.formatted(toString),
-            datapoint.rotationRateY.formatted(toString),
-            datapoint.rotationRateZ.formatted(toString),
-            datapoint.accelerationX.formatted(toString),
-            datapoint.accelerationY.formatted(toString),
-            datapoint.accelerationZ.formatted(toString),
-        ].joined(separator: ",")
     }
 
 }

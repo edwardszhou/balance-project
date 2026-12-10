@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "notes": "Every voice prompt and beep in Balance Track. Each clip plays `file` from `start` to `end` seconds (whole file when omitted), so one recording can be spliced into several clips. `marks` are moments in the file, in seconds from the start of the file, that the app syncs to: the screen follows them, and the `beep` mark of `countdown` and `end_beep` is the time logged for analysis. If a recording is replaced, re-measure its marks and splice points. `text` is spoken by the system voice only if the file is missing. The order clips play in is defined in ios/BalanceProject/Session/TestDefinitions.swift.",
+  "clips": [
+    {
+      "id": "airpods_check", "file": "Welcome.mp3", "start": 0, "end": 20.3,
+      "marks": { "beep_right": 8.018, "beep_right_end": 9.018, "beep_left": 11.391, "beep_left_end": 12.391 },
+      "text": "Welcome to Balance Track. To verify that your AirPods are correctly placed in your ears, you will now hear a beep in your right ear, and now in your left ear. If you did not hear any noise in one of your ears, please double check that both of your AirPods are fully charged and connected to your phone."
+    },
+    {
+      "id": "airpods_check_replay", "file": "Welcome.mp3", "start": 1.9, "end": 20.3,
+      "marks": { "beep_right": 8.018, "beep_right_end": 9.018, "beep_left": 11.391, "beep_left_end": 12.391 },
+      "text": "To verify that your AirPods are correctly placed in your ears, you will now hear a beep in your right ear, and now in your left ear. If you did not hear any noise in one of your ears, please double check that both of your AirPods are fully charged and connected to your phone."
+    },
+    {
+      "id": "airpods_begin", "file": "Welcome.mp3", "start": 20.45,
+      "text": "Now, let's begin. This testing session will take about 5 minutes to complete. Find a space where you can sit, stand, walk a few steps, and turn around. Stand close to a sturdy table or chair that you can use for support."
+    },
+
+    {
+      "id": "countdown", "file": "3-2-1-beep.mp3",
+      "marks": { "3": 0.073, "2": 0.974, "1": 1.790, "beep": 2.704 },
+      "text": "3, 2, 1"
+    },
+    {
+      "id": "end_beep", "file": "EndBeep.mp3",
+      "marks": { "beep": 0.004 },
+      "text": "Stop."
+    },
+
+    { "id": "test_done",     "file": "PressNext.mp3", "text": "Your test has finished. You may now pick up your phone and proceed to the next test by pressing the “Next” button." },
+    { "id": "thank_you",     "file": "ThankYou.mp3",  "text": "Thank you." },
+    { "id": "retry_no_done", "file": "retry_no_done.m4a", "text": "It looks like you did not press “Done”, let’s try that again." },
+    { "id": "closing",       "file": "Done.mp3",      "text": "Great job! You’ve completed today’s balance session. Thank you for taking the time to do this — we’ll see you tomorrow!" },
+
+    { "id": "t1_before_start", "file": "Standing-EyesOpen-1.mp3",
+      "text": "This test measures your ability to stand safely with your eyes open for 30 seconds. Throughout the tests you should not be holding your phone. Please place your phone on a nearby stable surface, then press the “Start” button, step back, and wait for further instructions." },
+    { "id": "t1_after_start", "file": "Standing-EyesOpen-2.mp3",
+      "text": "Please stand with your feet together, hands by your side, and eyes open. Look straight ahead and try to stay steady. After a countdown of 3, 2, 1, a beep will mark the beginning of the test. Keep standing until you hear a second beep that marks the end. If you lose your balance, use the surface next to you to steady yourself, then return to the starting position as soon as you can." },
+
+    { "id": "t2_before_start", "file": "Standing-EyesClosed-1.mp3",
+      "text": "This test measures your ability to stand safely with your eyes closed for 30 seconds. Once again, please place your phone on a nearby stable surface, then press the “Start” button, step back, and wait for further instructions." },
+    { "id": "t2_after_start", "file": "Standing-EyesClosed-2.mp3",
+      "text": "Stand with your feet together, hands by your side, and eyes open. Look straight ahead, then close your eyes and try to stay steady. After the countdown of 3, 2, 1, a beep will mark the beginning of the test. Keep standing until you hear a second beep that marks the end. If you lose your balance, use the surface next to you to steady yourself, then return to the starting position as soon as you can. Open your eyes immediately if you feel unsteady or dizzy, and stop testing." },
+
+    { "id": "t3_before_start", "file": "Tandem-EyesOpen-1.mp3",
+      "text": "This next test measures your ability to balance with one foot directly in front of the other for 30 seconds. Place your phone on a nearby stable surface, then press the “Start” button, and step back." },
+    { "id": "t3_after_start", "file": "Tandem-EyesOpen-2.mp3",
+      "text": "Which foot would you use to kick a ball? That is your dominant foot. Place your dominant foot in back, with your other foot directly in front of it. Stand with your hands by your side and eyes open. Look straight ahead and try to stay steady. After a countdown of 3, 2, 1, a beep will mark the beginning of the test. Keep standing until you hear a second beep that marks the end. If you lose your balance, use the surface next to you to steady yourself, then return to the starting position as soon as you can. If you feel unsteady at any time, step out of position or grab the nearby support." },
+
+    { "id": "t4_before_start", "file": "SitToStand-1.mp3",
+      "text": "This next test measures your lower body strength. First, take a seat on a sturdy chair that you can easily get up and sit back down on. Place your phone on a stable surface within arms reach, then press the “Start” button." },
+    { "id": "t4_after_start", "file": "SitToStand-2.mp3",
+      "text": "Cross your arms in front of your chest with your palms flat on each shoulder, and look straight ahead. After a countdown of 3, 2, 1, a beep will signal you to begin. Stand all the way up and sit back down as quickly as you can. Repeat 5 times. When you have completed all 5 repetitions, click the “Done” button on your phone to stop the test." },
+
+    { "id": "t5_before_start", "file": "TUG-1.mp3",
+      "text": "This last test measures your mobility. Perform this test in a clear space, free of any tripping or slipping hazards. Sit on a sturdy chair. Place your phone on a nearby stable surface within arms reach, then press the “Start” button." },
+    { "id": "t5_after_start", "file": "TUG-2.mp3",
+      "text": "After a countdown of 3, 2, 1, a beep will signal you to begin. Stand up and walk 5 steps straight ahead at your comfortable walking pace. Turn around, walk back to the chair, and sit back down. Once you are seated, click the “Done” button on your phone to stop recording." }
+  ]
+}
