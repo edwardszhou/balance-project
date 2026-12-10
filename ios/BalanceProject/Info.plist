@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BalanceRelayURL</key>
+	<string>http://192.168.88.8:3010</string>
+	<key>BalanceRelayAPIKey</key>
+	<string></string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Balance Track connects to a test server on your local network to upload sessions.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

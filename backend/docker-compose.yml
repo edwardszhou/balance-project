@@ -1,0 +1,14 @@
+# Local development database for the Balance Track relay.
+# Start: docker compose up -d     Stop: docker compose down     Wipe: docker compose down -v
+services:
+  mongo:
+    image: mongo:7
+    container_name: balance-track-mongo
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - balance-track-mongo:/data/db
+    restart: unless-stopped
+
+volumes:
+  balance-track-mongo:

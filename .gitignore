@@ -150,8 +150,13 @@ INSIGHTFLOW_FILE_PATHS.txt
 
 /data/
 /output/
+# Participant recordings (one folder per participant); the .py modules beside them stay tracked
+/streamlit/data/*/
 *.csv
 .ipynb_checkpoints
 .output/
 .venv/
 __pycache__/
+
+# REDCap data dictionary (exception to *.csv above)
+!backend/redcap/*.csv
